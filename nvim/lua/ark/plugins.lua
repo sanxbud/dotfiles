@@ -13,27 +13,77 @@ require('lazy').setup({
     end
   },
 
-    {
-      "nvim-neo-tree/neo-tree.nvim",
-      branch = "v3.x",
-      dependencies = {
-        "nvim-lua/plenary.nvim",
-        "nvim-tree/nvim-web-devicons",
-        "MunifTanjim/nui.nvim",
+
+{
+  "nvim-neo-tree/neo-tree.nvim",
+  branch = "v3.x",
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    "nvim-tree/nvim-web-devicons",
+    "MunifTanjim/nui.nvim",
+  },
+  config = function()
+    require("neo-tree").setup({
+      close_if_last_window = true, -- auto-close when it's the only window
+      sources = { "filesystem", "buffers", "git_status" }, -- ✅ adds buffers & git view
+      window = {
+        width = vim.g.neo_tree_width or 30,
       },
-      config = function()
-        require("neo-tree").setup({
-          close_if_last_window = true, -- auto-close when it's the only window
-          window = {
-            width = 30,
-          },
-          filesystem = {
-            follow_current_file = { enabled = true },
-            hijack_netrw_behavior = "open_default",
-          },
-        })
+      filesystem = {
+        follow_current_file = { enabled = true },
+        hijack_netrw_behavior = "open_default",
+      },
+      buffers = {
+        follow_current_file = true, -- ✅ auto-highlight active buffer
+      },
+    })
+
+    -- ✅ Width-resize workaround (respects manual dragging)
+    vim.api.nvim_create_autocmd("WinResized", {
+      callback = function()
+        local win = vim.api.nvim_get_current_win()
+        local bufname = vim.api.nvim_buf_get_name(0)
+        if bufname:match("neo%-tree") then
+          vim.g.neo_tree_width = vim.api.nvim_win_get_width(win)
+        end
       end,
-    },
+    })
+  end,
+},
+  -- lua line and bufferline --
+  
+-- Bufferline (VSCode tabs)
+{
+  "akinsho/bufferline.nvim",
+  version = "*",
+  dependencies = "nvim-tree/nvim-web-devicons",
+  config = function()
+    require("bufferline").setup({
+      options = {
+        separator_style = "thin", -- or "slant"
+        show_buffer_close_icons = false,
+        show_close_icon = false,
+        diagnostics = "nvim_lsp",
+      },
+    })
+  end,
+},
+
+-- Lualine (bottom statusline)
+{
+  "nvim-lualine/lualine.nvim",
+  dependencies = { "nvim-tree/nvim-web-devicons", "catppuccin/nvim" },
+  config = function()
+    require("lualine").setup({
+      options = {
+        theme = "catppuccin",
+        component_separators = "|",
+        section_separators = "",
+        icons_enabled = false,
+      },
+    })
+  end,
+},
 
   -- Treesitter
   {
