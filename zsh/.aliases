@@ -26,8 +26,9 @@
 # 2 - me vs the space bar
     
 
-    # zsh git plugin needs a 'list all' command
+    # git mods not covered by the zsh plugin
     alias ghelp="alias | grep -E 'git|^alias g'"
+    alias gcom="gcmsg" #just pref
 
     # --- tmux basic QoL aliases ---
     

@@ -6,8 +6,9 @@ ZSH_THEME=""
 
 # plugins 
 plugins=(git z zsh-autosuggestions zsh-syntax-highlighting tmux)
-export GIT_PAGER=""
-export PAGER=""
+export GIT_PAGER="delta"
+export PAGER="delta"
+
 
 # load oh-my-zsh
 source "$ZSH/oh-my-zsh.sh"
