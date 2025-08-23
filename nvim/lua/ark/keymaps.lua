@@ -9,6 +9,7 @@ map('n', '<leader>q', ':bd<CR>', opts)
 map('n', '<leader>ff', function()
   require('telescope.builtin').find_files()
 end, { desc = 'Find files' })
+map ('n', '<leader>v',':vsplit', opts)
 
 
 -- Visual mode: Wrap selection in tag
