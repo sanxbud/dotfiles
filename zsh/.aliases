@@ -62,4 +62,16 @@
     # --- load notes layout ---
     alias loadnotes="$HOME/.config/i3/layouts/learning/studylaunch.sh" #follow with the workspace you want it on
 
+# 5 - fun helper pseudo-alias functions
 
+    # --- resume suspend w ctrl+z --- 
+    fancy-ctrl-z () {
+      if [[ $#BUFFER -eq 0 ]]; then
+        fg
+        zle redisplay
+      else
+        zle push-input
+      fi
+    }
+    zle -N fancy-ctrl-z
+    bindkey '^Z' fancy-ctrl-z
