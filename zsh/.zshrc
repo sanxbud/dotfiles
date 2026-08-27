@@ -7,19 +7,26 @@ ZSH_THEME=""
 # plugins 
 plugins=(git z zsh-autosuggestions zsh-syntax-highlighting tmux)
 export GIT_PAGER="delta"
-export PAGER="delta"
+#export PAGER="delta"
 
 
 # load oh-my-zsh
 source "$ZSH/oh-my-zsh.sh"
 
-# prompt: ~/dir (gitbranch) $
+# prompt: system-name ~/dir (gitbranch) $
 autoload -Uz vcs_info
 precmd() { vcs_info }
 setopt prompt_subst
 zstyle ':vcs_info:git:*' formats '(%b)'
 
-PROMPT='%F{green}ark%f %F{cyan}%1~%f %F{yellow}${vcs_info_msg_0_}%f %# '
+SYSTEM_NAME="ark"
+
+if [[ -r "$HOME/.config/ark/system-name" ]]; then
+  IFS= read -r SYSTEM_NAME < "$HOME/.config/ark/system-name"
+  [[ -z "$SYSTEM_NAME" ]] && SYSTEM_NAME="ark"
+fi
+
+PROMPT='%F{green}${SYSTEM_NAME}%f %F{cyan}%1~%f %F{yellow}${vcs_info_msg_0_}%f %# '
 
 # autosuggest init 
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
@@ -45,7 +52,7 @@ eval "$(zoxide init zsh)"
 # environment
 export EDITOR=nvim
 export VISUAL=nvim
-export PATH="$HOME/scripts:$HOME/go/bin:$HOME/bin:$HOME/.local/bin:$PATH"
+export PATH="/snap/bin:$HOME/scripts:$HOME/go/bin:$HOME/bin:$HOME/.local/bin:$PATH"
 
 # less annoying history
 HISTSIZE=10000
@@ -70,3 +77,10 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
+
+# fnm
+FNM_PATH="/home/sanbud/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "`fnm env`"
+fi
